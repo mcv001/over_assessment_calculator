@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="Estimates Iowa Real Property Over Assessment of WHC Independent Living Units">
+  <meta name="generator" content="manual via gVim">
+  <meta name="author" content="M Seavey">
+  <meta name="copyright" content="Copyright © 2026 by M Seavey - All Rights Reserved">
+  <title>WHC Independent Living Unit - Over Assessment Estimate</title>
+  <script>
+    function parseWholeDollars(val) {
+      var cleaned = String(val).replace(/,/g, "").trim();
+      var num = parseInt(cleaned, 10);
+      return isNaN(num) ? 0 : num;
+    }
+
+    function overcalc(form) {
+      var pdate = parseWholeDollars(form.pdate.value);
+      var sprice = parseWholeDollars(form.sprice.value);
+      var isarpt = parseWholeDollars(form.isarpt.value);
+      var pluga = parseWholeDollars(form.pluga.value);
+
+      // Below normally would not need to be changed
+      var hpriced = 400;
+      var numhd = 30;
+      var hdcost = hpriced * numhd;
+
+      var tfee = parseInt(sprice * 0.03, 10);
+      var rpct = 11;
+      var rfee = parseInt(sprice * 0.11, 10);
+
+      if (isarpt === 1) {
+        rpct = 25;
+        rfee = parseInt(sprice * 0.25, 10);
+      }
+
+      var efee = 5000;
+      var miscest = 880;
+      var allofit = hdcost + tfee + rfee + pluga + efee + miscest;
+      var realv = sprice - allofit;
+
+      // Start output for simplified approach
+      var pageout = "<center><h2>WHC Independent Living Unit - Over Assessment Estimate - V14</h2>";
+      pageout += "<p>Copyright 2026 by M Seavey - All Rights Reserved</p></center>";
+      pageout += "<p>Owner ________________________ purchased address ________________________________ on ________________ for $ " + sprice + " dollars.</p>";
+      pageout += "<p>The following services and items bundled with this purchase are not land, buildings, or improvements<br>";
+      pageout += "and thus by Iowa Code cannot be assessed for property tax purposes.</p>";
+      pageout += "<p>" + numhd + " days prepaid healthcare at $ " + hpriced + " dollars per day = $ " + hdcost + " dollars.</p>";
+      pageout += "<p>Transfer fee of 3% = " + tfee + " dollars.</p>";
+      pageout += "<p>Refurbish fee of " + rpct + "% = $ " + rfee + " dollars.</p>";
+      pageout += "<p>Plug Appliances cost = " + pluga + " dollars.</p>";
+      pageout += "<p>Transferable Entry fee = $ " + efee + " dollars.</p>";
+      pageout += "<p>Personal property = $ " + miscest + " dollars.</p>";
+      pageout += "<p>Non-assessable total is equal to $ " + allofit + " dollars.</p>";
+      pageout += "<p>Real estate purchased on date above only had a market value of $ " + realv + " dollars<br>";
+      pageout += "and should not be assessed for any higher amount.</p>";
+      pageout += "<center><p>Print this page and fill in the blanks above for your property.</p>";
+      pageout += "<p><button type=\"button\" onclick=\"showForm()\">Run Again with New Input Values</button></p>";
+      pageout += "<p>Notes: This is not legal advice, only a lay attempt at an estimate.<br>You must do your own due diligence.</p></center>";
+
+      document.getElementById("calc-form").style.display = "none";
+      var resultDiv = document.getElementById("result");
+      resultDiv.innerHTML = pageout;
+      resultDiv.style.display = "block";
+    }
+
+    function showForm() {
+      document.getElementById("result").style.display = "none";
+      document.getElementById("calc-form").style.display = "block";
+    }
+  </script>
+</head>
+<body>
+  <noscript>Your browser does not support JavaScript so this script cannot run!</noscript>
+
+  <form id="calc-form">
+    <center>
+      <h1>WHC Independent Living Unit - Over Assessment Estimate - v15-Dec-2026</h1>
+      <h2>Copyright 2026 by M Seavey - All Rights Reserved</h2>
+    </center>
+    <h3>
+      <p>
+        Enter the date you bought your unit (ddmmyyyy):
+        <input name="pdate" type="text" value="00000000" maxlength="8" size="8">
+      </p>
+      <p>
+        Enter the price you paid for your unit in whole dollars:
+        <input name="sprice" type="text" value="0" maxlength="7" size="7">
+      </p>
+      <p>
+        Enter 1 if your unit is an apartment or condo:
+        <input name="isarpt" type="text" value="0" maxlength="1" size="1">
+      </p>
+      <p>
+        Enter whole dollar amount you paid for appliances:
+        <input name="pluga" type="text" value="0" maxlength="4" size="4">
+      </p>
+      <center>
+        <p>Click "Calculate" button below to display assessment overcharge estimate:</p>
+        <p><input name="calc" value="Calculate" type="button" onclick="overcalc(this.form);"></p>
+      </center>
+    </h3>
+  </form>
+
+  <div id="result" style="display: none;"></div>
+</body>
+</html>
